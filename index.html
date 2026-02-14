@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sila | My Universe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap');
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background: #0a0a0a;
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- Magical Background --- */
+        #canvas-stars {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        .container { position: relative; z-index: 10; text-align: center; width: 100%; }
+
+        /* --- Stage 0: The Luxury Box --- */
+        .box-container { cursor: pointer; transition: 0.5s; }
+        .box-body {
+            width: 120px; height: 100px;
+            background: linear-gradient(135deg, #4b0000, #800000);
+            margin: 0 auto; border: 1px solid #d4af37;
+            position: relative; box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+        }
+        .box-lid {
+            width: 140px; height: 30px; background: #800000;
+            margin: 0 auto -10px; border: 1px solid #d4af37;
+        }
+
+        /* --- Surprise 1: The Bouquet --- */
+        #stage-bouquet { display: none; opacity: 0; transform: scale(0.8); transition: 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .bouquet-svg { width: 280px; filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4)); animation: float 3s ease-in-out infinite; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- Surprise 2: Shooting Stars & Night Sky --- */
+        #stage-stars { display: none; opacity: 0; transition: 2s; }
+        .shooting-star {
+            position: absolute; top: 50%; left: 50%;
+            width: 4px; height: 4px; background: #fff;
+            border-radius: 50%; box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+            animation: shoot 3s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: rotate(-45deg) translateX(0); opacity: 1; }
+            100% { transform: rotate(-45deg) translateX(-1000px); opacity: 0; }
+        }
+
+        /* --- Luxury Letter --- */
+        .letter-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            padding: 40px; border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 400px; margin: 20px auto;
+        }
+        h2 { font-family: 'Cinzel', serif; letter-spacing: 4px; }
+        .btn-next {
+            margin-top: 20px; padding: 10px 30px;
+            background: transparent; border: 1px solid #d4af37;
+            color: #d4af37; cursor: pointer; letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .btn-next:hover { background: #d4af37; color: #000; }
+
+        .hidden { display: none !important; }
+        .visible { display: block !important; opacity: 1 !important; transform: scale(1) !important; }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-stars"></canvas>
+
+    <div class="container">
+        <div id="stage-box" class="box-container" onclick="openBouquet()">
+            <div class="box-lid"></div>
+            <div class="box-body"></div>
+            <p style="margin-top: 25px; letter-spacing: 5px; font-size: 0.8rem;">TAP TO OPEN THE UNIVERSE</p>
+        </div>
+
+        <div id="stage-bouquet">
+            <svg class="bouquet-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 180L80 120M100 180L120 120M100 180L100 110" stroke="#1a331a" stroke-width="3"/>
+                <circle cx="100" cy="80" r="30" fill="url(#grad-red)"/>
+                <path d="M100 60C110 60 120 70 120 80C120 95 100 110 100 110C100 110 80 95 80 80C80 70 90 60 100 60Z" fill="#5e0b15"/>
+                <circle cx="70" cy="100" r="25" fill="#7b0d1d"/>
+                <circle cx="130" cy="100" r="25" fill="#7b0d1d"/>
+                <path d="M85 150C90 145 110 145 115 150L100 165L85 150Z" fill="#d4af37"/>
+                <defs>
+                    <radialGradient id="grad-red" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 80) rotate(90) scale(40)">
+                        <stop stop-color="#800000"/><stop offset="1" stop-color="#2a0000"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+            <div class="letter-card">
+                <h2>For My Sila</h2>
+                <p>"Like these roses, my love for you blooms in every season, across every border."</p>
+                <button class="btn-next" onclick="showStars()">LOOK AT THE SKY</button>
+            </div>
+        </div>
+
+        <div id="stage-stars">
+            <div class="letter-card" style="border: none; background: transparent;">
+                <h1 style="font-size: 3rem; color: #fff; text-shadow: 0 0 20px #d4af37;">Sila</h1>
+                <p style="font-size: 1.5rem; font-style: italic; color: #eee;">
+                    "If I could catch a falling star for every time you made me smile, 
+                    I'd have the entire galaxy in my hands."
+                </p>
+                <p class="turkish" style="color: #d4af37; font-size: 1.8rem; margin-top: 40px;">Seni Çok Seviyorum ✨</p>
+                <div style="margin-top: 50px; font-size: 0.8rem; opacity: 0.6; letter-spacing: 4px;">MADE WITH LOVE BY CATTY</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Starfield Effect
+        const canvas = document.getElementById('canvas-stars');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i=0; i<150; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2,
+                    speed: Math.random() * 0.5
+                });
+            }
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#fff";
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.y -= s.speed;
+                if(s.y < 0) s.y = canvas.height;
+            });
+            requestAnimationFrame(drawStars);
+        }
+
+        function openBouquet() {
+            document.getElementById('stage-box').classList.add('hidden');
+            const bq = document.getElementById('stage-bouquet');
+            bq.classList.add('visible');
+        }
+
+        function showStars() {
+            document.getElementById('stage-bouquet').classList.remove('visible');
+            document.getElementById('stage-bouquet').classList.add('hidden');
+            const st = document.getElementById('stage-stars');
+            st.classList.add('visible');
+            document.body.style.background = "#000";
+            
+            // Create Shooting Stars
+            for(let i=0; i<10; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'shooting-star';
+                    star.style.top = Math.random() * 50 + '%';
+                    star.style.left = '100%';
+                    star.style.animationDelay = (Math.random() * 5) + 's';
+                    document.body.appendChild(star);
+                }, i * 1000);
+            }
+        }
+
+        initStars();
+        drawStars();
+    </script>
+</body>
+</html>
